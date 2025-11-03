@@ -1,0 +1,26 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL") // Configure a variável no .env
+}
+
+model Funcionario {
+  idf       Int        @id @default(autoincrement())
+  emailf    String     @unique
+  senha     String
+  produtos  Produtos[]
+}
+
+model Produtos {
+  idp                Int          @id @default(autoincrement())
+  nomep              String
+  quantidade_estoque Int
+  preco              Decimal      @db.Decimal
+  id_funcionario     Int?
+  funcionario        Funcionario? @relation(fields: [id_funcionario], references: [idf])
+}
+
